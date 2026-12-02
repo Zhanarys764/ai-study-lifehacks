@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Study Lifehacks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, school project: bright, friendly, clear for elementary English
+   IDEA a student's revision notebook marked with highlighters: yellow marks new words, coloured pens mark grammar
+   PICTURE a study desk: laptop chatting with AI, flashcards, mug, highlighter, sticky note with the deadline
+   COLOUR white paper, ink black, highlighter yellow field, pen blue, highlighter pink accent
+   TYPE Archivo 900 display + Inter text + Caveat for handwritten notes
+   LAYOUT laptop: title band over a full-width yellow desk scene; phone: title, scene, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#141414,#f1f1f1);--soft:light-dark(#5a5a5a,#b5b8c0);--line:light-dark(#e3e3e3,#2b2f38);--card:light-dark(#ffffff,#181b22);--paper:light-dark(#f6f7fb,#161920);--yel:#ffe94a;--yel2:#f5c800;--blue:light-dark(#1f4fd8,#7ea0ff);--pink:#ff5fa2;--mark:light-dark(#fff07a,#6b5d00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900}
+h3{font-size:20px;font-weight:800}
+p{margin:0 0 .8em}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin-top:10px}
+.hand{font-family:Caveat,cursive;font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 18px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Archivo,sans-serif;font-weight:900;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px}
+nav a:hover{color:var(--blue)}
+.hero{background:var(--yel);color:#141414;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,80px);font-weight:900}
+.hero h1 span{display:block;font-size:.55em;margin-top:.25em}
+.hero p{font-size:17px;max-width:46ch}
+.team{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{background:#141414;color:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+.chip.alt{background:#fff;color:#141414}
+.scene{display:block;width:100%;height:auto;margin-top:24px;max-height:460px;overflow:visible}
+.hero{overflow:hidden}
+.marker{background:linear-gradient(transparent 52%,var(--mark) 52%);padding:0 .1em}
+mark.v{background:var(--mark);color:inherit;border-radius:3px;padding:0 .15em;font-weight:600}
+.g{border-radius:2px;transition:background .2s}
+.gram-on .g{text-decoration:underline 3px;text-underline-offset:4px}
+.gram-on .g[data-g=ps]{text-decoration-color:#1f4fd8}
+.gram-on .g[data-g=pc]{text-decoration-color:#e0357a}
+.gram-on .g[data-g=cs]{text-decoration-color:#f08a00}
+.gram-on .g[data-g=th]{text-decoration-color:#7b3fe4}
+.gram-on .g[data-g=gi]{text-decoration-color:#0a8a8a}
+.story{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 56px;margin-top:28px}
+.story .txt{font-size:18px;line-height:1.75}
+.legend{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;align-self:start;position:sticky;top:84px}
+.legend ul{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:8px}
+.legend li{display:flex;gap:10px;align-items:center;font-size:15px}
+.dot{width:26px;height:6px;border-radius:3px;flex:none}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.hacks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.hack{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.hack .n{font-family:Caveat,cursive;font-size:34px;line-height:1;color:var(--pink);font-weight:700}
+.hack .tool{font-size:13px;font-weight:700;color:var(--blue)}
+.hack p{margin:0;font-size:15.5px}
+.prompt{background:var(--paper);border-radius:10px;padding:12px;font-size:14px;font-style:italic;margin-top:auto}
+.hack button{align-self:flex-start;min-height:40px;padding:6px 14px;font-size:14px}
+.vocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:24px}
+.w{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.w .i{font-family:Caveat,cursive;font-size:28px;line-height:1;color:var(--pink)}
+.w b{font-size:19px}
+.w .ru{color:var(--soft);font-size:14px;margin-left:8px}
+.w .ex{grid-column:2;font-size:15px;color:var(--soft)}
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin-top:28px}
+.gcard{border-top:6px solid var(--c);background:var(--card);border-radius:4px 4px 14px 14px;padding:18px;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line)}
+.gcard .rule{font-size:14px;color:var(--soft);margin:6px 0 10px}
+.gcard ul{margin:0;padding-left:18px;font-size:15px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;margin-top:24px}
+.trow{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.trow b{min-width:8.5em}
+.dodont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.dodont div{border-radius:14px;padding:18px;background:var(--paper)}
+.dodont ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft)}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.who{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.s1{background:#dfe7ff;color:#1a3ea8}.s2{background:#ffe0ee;color:#a21656}.s3{background:#fff4a8;color:#5a4a00}
+.pband{background:var(--paper)}
+footer{background:#141414;color:#e9e9e9;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:860px){.hacks{grid-template-columns:repeat(2,minmax(0,1fr))}.story,.tools{grid-template-columns:minmax(0,1fr)}.legend{position:static}}
+@media(max-width:600px){.hero .top,.vocab,.hacks,.dodont{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:reduce){.typing circle{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+  <symbol id="desk" viewBox="0 0 600 380" style="overflow:visible">
+   <rect x="-3000" y="292" width="6600" height="88" fill="#f5c800"/>
+   <rect x="-3000" y="292" width="6600" height="5" fill="#fff6a6"/>
+   <ellipse cx="300" cy="300" rx="215" ry="10" fill="rgba(0,0,0,.14)"/>
+   <rect x="150" y="70" width="300" height="200" rx="14" fill="#161616"/>
+   <rect x="163" y="83" width="274" height="174" rx="6" fill="url(#scr)"/>
+   <circle cx="300" cy="77" r="2.5" fill="#555"/>
+   <rect x="180" y="100" width="150" height="30" rx="15" fill="#e3e9ff"/>
+   <rect x="194" y="112" width="96" height="6" rx="3" fill="#1f4fd8" opacity=".55"/>
+   <rect x="250" y="142" width="170" height="54" rx="15" fill="#1f4fd8"/>
+   <rect x="264" y="155" width="130" height="6" rx="3" fill="#fff"/>
+   <rect x="264" y="167" width="110" height="6" rx="3" fill="#fff" opacity=".8"/>
+   <rect x="264" y="179" width="80" height="6" rx="3" fill="#fff" opacity=".6"/>
+   <g class="typing"><rect x="180" y="210" width="78" height="30" rx="15" fill="#ffd1e5"/>
+    <circle cx="200" cy="225" r="4.5" fill="#e0357a"><animate attributeName="opacity" values=".25;1;.25" dur="1.2s" repeatCount="indefinite"/></circle>
+    <circle cx="219" cy="225" r="4.5" fill="#e0357a"><animate attributeName="opacity" values=".25;1;.25" dur="1.2s" begin=".2s" repeatCount="indefinite"/></circle>
+    <circle cx="238" cy="225" r="4.5" fill="#e0357a"><animate attributeName="opacity" values=".25;1;.25" dur="1.2s" begin=".4s" repeatCount="indefinite"/></circle></g>
+   <path d="M118 270 H482 L506 292 H94 Z" fill="#2b2b2b"/>
+   <path d="M118 270 H482 L486 274 H114 Z" fill="#5a5a5a"/>
+   <rect x="270" y="283" width="60" height="5" rx="2.5" fill="#1a1a1a"/>
+   <g transform="translate(58 214)">
+    <ellipse cx="32" cy="80" rx="40" ry="7" fill="rgba(0,0,0,.14)"/>
+    <path d="M64 22 a20 20 0 0 1 0 40" fill="none" stroke="#1f4fd8" stroke-width="9"/>
+    <rect x="0" y="6" width="66" height="74" rx="10" fill="#1f4fd8"/>
+    <rect x="0" y="6" width="14" height="74" rx="7" fill="#3f6cf0"/>
+    <ellipse cx="33" cy="8" rx="33" ry="6" fill="#163aa3"/>
+    <path d="M24 -6 q-8 -12 2 -24 M40 -4 q-8 -12 2 -24" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>
+   </g>
+   <g transform="translate(498 206) rotate(-9)">
+    <rect x="-52" y="40" width="104" height="66" rx="6" fill="rgba(0,0,0,.12)" transform="translate(4 6)"/>
+    <rect x="-52" y="40" width="104" height="66" rx="6" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+    <rect x="-48" y="30" width="104" height="66" rx="6" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+    <rect x="-44" y="20" width="104" height="66" rx="6" fill="#ff5fa2" stroke="#141414" stroke-width="2"/>
+    <rect x="-30" y="42" width="64" height="7" rx="3.5" fill="#fff"/>
+    <rect x="-30" y="56" width="44" height="7" rx="3.5" fill="#fff" opacity=".7"/>
+   </g>
+   <g transform="translate(330 330) rotate(-14)">
+    <rect x="0" y="0" width="120" height="22" rx="6" fill="#ff5fa2"/>
+    <rect x="0" y="0" width="120" height="7" rx="3.5" fill="#ff9cc6"/>
+    <rect x="-34" y="0" width="38" height="22" rx="5" fill="#141414"/>
+    <path d="M120 3 L140 8 V15 L120 19 Z" fill="#e0357a"/>
+   </g>
+   <g transform="translate(470 40) rotate(6)">
+    <rect x="4" y="6" width="104" height="92" fill="rgba(0,0,0,.12)"/>
+    <rect x="0" y="0" width="104" height="92" fill="#fff6a6"/>
+    <rect x="0" y="0" width="104" height="14" fill="#ffe94a"/>
+    <text x="52" y="46" text-anchor="middle" font-family="Caveat,cursive" font-size="22" font-weight="700" fill="#141414">deadline</text>
+    <text x="52" y="74" text-anchor="middle" font-family="Caveat,cursive" font-size="24" font-weight="700" fill="#e0357a">Friday!</text>
+   </g>
+  </symbol>
+ </defs>
+</svg>
+
+<nav aria-label="Sections"><div class="wrap">
+ <b>AI Study Lifehacks</b>
+ <a href="#story">Our story</a><a href="#lifehacks">Lifehacks</a><a href="#vocabulary">Vocabulary</a><a href="#grammar">Grammar</a><a href="#tools">AI tools</a><a href="#present">Presentation</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+ <div class="top">
+  <h1>My favourite AI lifehacks <span>AI tools for studying and being productive</span></h1>
+  <div>
+   <p>How do students study smarter, not harder? We tested AI tools in our everyday student life. Here are our best lifehacks, new words and grammar.</p>
+   <div class="team"><span class="chip">Zhanarys Magzhanuly</span><span class="chip alt">IT3-2610 · IITU · General English</span></div>
+  </div>
+ </div>
+ <svg class="scene" viewBox="0 0 600 380" role="img" aria-label="A study desk with a laptop chatting with AI, flashcards, a mug, a highlighter and a deadline note"><use href="#desk"/></svg>
+</div></header>
+
+<section class="band" id="story"><div class="wrap">
+ <h2>Our story: how AI helps students</h2>
+ <p class="lead">Our answers to the brainstorming questions. <span class="marker">Yellow words</span> are our 10 new words. Press the button to see the grammar.</p>
+ <div class="story" id="storyRoot">
+  <div class="txt" id="storyTxt">
+   <p><span class="g" data-g="ps">We study</span> at IITU, and our days are very busy. <span class="g" data-g="ps">We usually get up</span> at 7 a.m., go to classes and do homework in the evening. <span class="g" data-g="th">There are</span> a lot of tasks, and every task has a <mark class="v">deadline</mark>. That is why <span class="g" data-g="ps">we use</span> AI tools every day.</p>
+   <p>First, ChatGPT helps us make a weekly <mark class="v">schedule</mark> with short breaks. It also turns a long lecture into a short <mark class="v">summary</mark>. Gemini makes <mark class="v">flashcards</mark> from our notes, so <span class="g" data-g="gi">revising new words</span> is fun. Grammarly gives us <mark class="v">feedback</mark> on our essays.</p>
+   <p>In our opinion, ChatGPT is <span class="g" data-g="cs">the most useful</span> AI tool for students, and a clear <mark class="v">prompt</mark> is the secret: a good prompt gives a <span class="g" data-g="cs">better answer</span>. With AI, studying is <span class="g" data-g="cs">faster</span> and we are <span class="g" data-g="cs">more <mark class="v">productive</mark></span>. AI also helps us avoid a <mark class="v">distraction</mark>: it breaks big tasks into small steps.</p>
+   <p>But <span class="g" data-g="th">there is</span> one problem: AI is not always <mark class="v">reliable</mark>, so we check facts and <mark class="v">revise</mark> our work ourselves. We <span class="g" data-g="gi">enjoy learning</span> with AI, but we <span class="g" data-g="gi">want to think</span> with our own heads too. Right now <span class="g" data-g="pc">we are showing</span> you our project, and <span class="g" data-g="pc">we are not using</span> AI to cheat: <span class="g" data-g="pc">we are using</span> it to learn.</p>
+  </div>
+  <aside class="legend">
+   <h3>Grammar colours</h3>
+   <ul>
+    <li><span class="dot" style="background:#1f4fd8"></span>Present Simple</li>
+    <li><span class="dot" style="background:#e0357a"></span>Present Continuous</li>
+    <li><span class="dot" style="background:#f08a00"></span>Comparative / Superlative</li>
+    <li><span class="dot" style="background:#7b3fe4"></span>There is / There are</li>
+    <li><span class="dot" style="background:#0a8a8a"></span>Gerund vs Infinitive</li>
+   </ul>
+   <button id="gramBtn" aria-pressed="false">Show grammar</button>
+   <p style="font-size:14px;color:var(--soft);margin:12px 0 0">14 sentences · answers Step 1 questions</p>
+  </aside>
+ </div>
+</div></section>
+
+<section class="band pband" id="lifehacks"><div class="wrap">
+ <h2>6 AI lifehacks for studying</h2>
+ <p class="lead">Each lifehack has a ready prompt. Copy it, paste it into an AI chat and add your own notes.</p>
+ <div class="hacks" id="hacks"></div>
+</div></section>
+
+<section class="band" id="vocabulary"><div class="wrap">
+ <h2>Vocabulary box: 10 new words</h2>
+ <p class="lead">Words from our topic with a Russian translation and an example sentence.</p>
+ <div class="vocab" id="vocab"></div>
+</div></section>
+
+<section class="band pband" id="grammar"><div class="wrap">
+ <h2>5 grammar structures we used</h2>
+ <p class="lead">Every example comes from our story and our lifehacks.</p>
+ <div class="gram" id="gram"></div>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap">
+ <h2>AI tools and how to use them well</h2>
+ <div class="tools">
+  <div>
+   <h3>Tools in our lifehacks</h3>
+   <div id="toolList"></div>
+  </div>
+  <div>
+   <h3 style="margin-bottom:12px">Use AI responsibly</h3>
+   <div class="dodont">
+    <div><b>Do</b><ul><li>Write a clear prompt.</li><li>Check facts in a book or website.</li><li>Ask AI to explain, not only to answer.</li><li>Write your own words in essays.</li></ul></div>
+    <div><b>Don't</b><ul><li>Copy AI answers as your homework.</li><li>Share passwords or private data.</li><li>Believe every answer: AI makes mistakes.</li><li>Forget to think yourself.</li></ul></div>
+   </div>
+   <p style="font-size:15px;color:var(--soft);margin-top:16px">How we made this project: Claude (an AI assistant) helped us build this website and check our English.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band pband" id="present"><div class="wrap">
+ <h2>Presentation plan: about 5 minutes</h2>
+ <p class="lead">Step 4 asks for 4 to 6 minutes. Here is what to say and when. Speak slowly and point at each part.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Time</th><th>Part</th><th>What to say</th></tr></thead>
+  <tbody id="plan"></tbody>
+ </table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <div><b>My favourite AI lifehacks</b><br>SIS project · LAN6001A Foreign Language / General English Elementary · IITU</div>
+ <div>Student: Zhanarys Magzhanuly · IT3-2610<br>Teacher: Zhannura Manapbayeva</div>
+</div></footer>
+
+<script>
+{
+const hacks = [
+ {t:"Lecture to summary in one minute",tool:"ChatGPT",d:"Paste your lecture notes. AI writes a short summary, so you revise the main ideas before the test.",p:"Summarize these lecture notes in 5 short bullet points for a first-year student. Then give me 3 key words with meanings: [paste notes]"},
+ {t:"Flashcards from your notes",tool:"Google Gemini",d:"AI turns any text into flashcards. Learning new words with flashcards is faster than reading a list.",p:"Make 10 flashcards from this text. Format: word, meaning, one simple example sentence: [paste text]"},
+ {t:"A smart weekly schedule",tool:"ChatGPT",d:"Tell AI your classes and deadlines. It plans your week with study time and breaks.",p:"I have classes Monday to Friday from 9:00 to 14:00. My deadlines: [list]. Make a weekly study schedule with short breaks and free time."},
+ {t:"Explain it more simply",tool:"Any AI chat",d:"Don't understand a topic? Ask AI to explain it like to a 12-year-old, with an example from real life.",p:"Explain [topic] to me like I am 12 years old. Use one example from everyday life and check my understanding with 2 questions."},
+ {t:"Feedback on your essay",tool:"Grammarly",d:"Grammarly finds mistakes. Ask why each one is a mistake: this is better than only fixing it.",p:"Check my text for grammar mistakes. Do not rewrite it. List each mistake, explain the rule and give the correct form: [paste text]"},
+ {t:"Quiz me before the exam",tool:"ChatGPT / Gemini",d:"AI is your study partner. It asks questions one by one and checks your answers.",p:"Ask me 10 questions about [topic], one by one. Wait for my answer, then tell me if it is correct and why."}
+];
+const vocab = [
+ ["prompt","запрос (для ИИ)","A clear prompt gives a better answer."],
+ ["summary","краткое содержание","ChatGPT writes a short summary of the lecture."],
+ ["flashcard","карточка для запоминания","We learn new words with flashcards."],
+ ["deadline","крайний срок","Our essay deadline is on Friday."],
+ ["schedule","расписание","AI makes a weekly schedule for us."],
+ ["feedback","обратная связь, отзыв","Grammarly gives feedback on my writing."],
+ ["productive","продуктивный","With AI tools we are more productive."],
+ ["distraction","то, что отвлекает","My phone is a big distraction."],
+ ["reliable","надёжный","AI answers are not always reliable."],
+ ["revise","повторять (материал), исправлять","I revise my notes before the exam."]
+];
+const gram = [
+ {n:"Present Simple",c:"#1f4fd8",r:"Habits and facts: I / we study, he / she studies.",e:["We usually get up at 7 a.m.","Grammarly gives us feedback.","We use AI tools every day."]},
+ {n:"Present Continuous",c:"#e0357a",r:"Actions now: am / is / are + verb-ing. Negative and question forms too.",e:["Right now we are showing you our project.","We are not using AI to cheat.","Are you using AI right now?"]},
+ {n:"Comparative / Superlative",c:"#f08a00",r:"faster, better, more productive; the most useful.",e:["ChatGPT is the most useful tool.","A good prompt gives a better answer.","With AI we are more productive."]},
+ {n:"There is / There are",c:"#7b3fe4",r:"There is + one thing; there are + many things.",e:["There are a lot of tasks.","There is one problem with AI.","Is there a deadline this week?"]},
+ {n:"Gerund vs Infinitive",c:"#0a8a8a",r:"enjoy / love + -ing; want / need + to + verb.",e:["We enjoy learning with AI.","We want to think with our own heads.","Revising new words is fun."]}
+];
+const tools = [
+ ["ChatGPT","summaries, schedules, quizzes"],["Google Gemini","flashcards, quick search"],["Grammarly","grammar feedback"],["Canva AI","design and pictures"],["Claude","website and English check"]
+];
+const plan = [
+ ["0:00","s3","Both","Hello","Hello! My name is Zhanarys Magzhanuly, I am from group IT3-2610. Our topic is AI tools for studying and being productive."],
+ ["0:20","s1","Zhanarys","Why this topic","I chose this topic because I am a student and there are a lot of deadlines. AI helps me every day."],
+ ["0:50","s1","Zhanarys","Our daily routine","We usually get up at 7 a.m. and go to classes. Read 3 or 4 sentences from 'Our story'."],
+ ["1:40","s1","Zhanarys","Lifehacks 1 to 3","Summary, flashcards and a smart schedule. Read one prompt aloud."],
+ ["2:30","s1","Zhanarys","Lifehacks 4 to 6","Explain it simply, feedback and quiz. Say which lifehack is the most useful for you."],
+ ["3:20","s1","Zhanarys","Vocabulary","Point at the vocabulary box. Read 5 words with examples."],
+ ["3:50","s1","Zhanarys","Grammar","Read the other 5 words, then show the 5 grammar structures with one example each."],
+ ["4:40","s1","Zhanarys","AI tools","Name the AI tools I used and show the website with ready prompts."],
+ ["5:10","s3","Both","Responsible AI and thanks","AI is not always reliable, so we check facts. Thank you! Do you have any questions?"]
+];
+const $ = id => document.getElementById(id);
+$("hacks").innerHTML = hacks.map((h,i)=>`<div class="hack"><span class="n">#${i+1}</span><span class="tool">${h.tool}</span><h3>${h.t}</h3><p>${h.d}</p><div class="prompt">“${h.p}”</div><button class="ghost" data-i="${i}">Copy prompt</button></div>`).join("");
+$("vocab").innerHTML = vocab.map((v,i)=>`<div class="w"><span class="i">${i+1}</span><div><b><mark class="v">${v[0]}</mark></b><span class="ru">${v[1]}</span></div><div class="ex">${v[2]}</div></div>`).join("");
+$("gram").innerHTML = gram.map(g=>`<div class="gcard" style="--c:${g.c}"><h3>${g.n}</h3><div class="rule">${g.r}</div><ul>${g.e.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+$("toolList").innerHTML = tools.map(t=>`<div class="trow"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("");
+$("plan").innerHTML = plan.map(r=>`<tr><td class="t">${r[0]}</td><td><b>${r[3]}</b></td><td>${r[4]}</td></tr>`).join("");
+$("hacks").addEventListener("click", e=>{
+ const b = e.target.closest("button"); if(!b) return;
+ const txt = hacks[+b.dataset.i].p;
+ const done = ok => { b.textContent = ok ? "Copied!" : "Select and copy the text above"; setTimeout(()=>b.textContent="Copy prompt",1800); };
+ try { navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false)); } catch(err){ done(false); }
+});
+const gb = $("gramBtn");
+gb.addEventListener("click", ()=>{
+ const on = $("storyRoot").classList.toggle("gram-on");
+ gb.setAttribute("aria-pressed", on); gb.textContent = on ? "Hide grammar" : "Show grammar";
+});
+}
+</script>
+</body>
+</html>
